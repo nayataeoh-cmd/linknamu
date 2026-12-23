@@ -33,19 +33,19 @@ export default function LinkCard({ link }: LinkCardProps) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className="group flex items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white px-6 py-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-emerald-400"
+      className="group flex items-center justify-between gap-4 rounded-3xl border border-white/60 bg-white/45 px-6 py-5 shadow-[0_8px_30px_-12px_rgba(120,20,35,0.35)] backdrop-blur-xl transition duration-300 ease-out hover:-translate-y-px hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white dark:border-white/10 dark:bg-white/[0.07] dark:hover:bg-white/[0.12]"
     >
       <span className="min-w-0">
-        <span className="block truncate font-semibold">{link.title}</span>
+        <span className="block truncate text-[15px] font-semibold">{link.title}</span>
         {link.description && (
-          <span className="mt-0.5 block truncate text-sm text-zinc-500 dark:text-zinc-400">
+          <span className="mt-1 block truncate text-[13px] text-rose-900/60 dark:text-rose-100/55">
             {link.description}
           </span>
         )}
       </span>
       <span
         aria-hidden="true"
-        className="shrink-0 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-500"
+        className="shrink-0 text-rose-900/40 transition duration-300 group-hover:translate-x-0.5 group-hover:text-rose-900/70 dark:text-rose-100/40 dark:group-hover:text-rose-100/70"
       >
         →
       </span>

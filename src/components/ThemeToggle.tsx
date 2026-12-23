@@ -31,7 +31,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={handleToggle}
       aria-label={isDark ? "밝은 화면으로 전환" : "어두운 화면으로 전환"}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-lg shadow-sm transition hover:scale-105 dark:border-zinc-700 dark:bg-zinc-800"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/25 text-lg shadow-sm backdrop-blur-md transition duration-300 hover:bg-white/40 dark:border-white/10 dark:bg-white/10 dark:hover:bg-white/15"
     >
       {/* 하이드레이션 전에는 아이콘을 비워 두어 깜빡임을 막습니다. */}
       <span aria-hidden="true">{theme === null ? "" : isDark ? "☀️" : "🌙"}</span>
