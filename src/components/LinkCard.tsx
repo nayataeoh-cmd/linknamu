@@ -4,6 +4,8 @@ import type { LinkItem } from "@/data/profile";
 
 interface LinkCardProps {
   link: LinkItem;
+  clickCount: number;
+  onLinkClick: (linkId: string) => void;
 }
 
 function recordClick(linkId: string): void {
@@ -22,9 +24,10 @@ function recordClick(linkId: string): void {
   });
 }
 
-export default function LinkCard({ link }: LinkCardProps) {
+export default function LinkCard({ link, clickCount, onLinkClick }: LinkCardProps) {
   function handleClick(): void {
     recordClick(link.id);
+    onLinkClick(link.id);
   }
 
   return (
@@ -43,11 +46,16 @@ export default function LinkCard({ link }: LinkCardProps) {
           </span>
         )}
       </span>
-      <span
-        aria-hidden="true"
-        className="shrink-0 text-rose-900/40 transition duration-300 group-hover:translate-x-0.5 group-hover:text-rose-900/70 dark:text-rose-100/40 dark:group-hover:text-rose-100/70"
-      >
-        →
+      <span className="flex shrink-0 items-center gap-3">
+        <span className="text-xs tabular-nums text-rose-900/50 dark:text-rose-100/50">
+          {clickCount.toLocaleString("ko-KR")}회
+        </span>
+        <span
+          aria-hidden="true"
+          className="text-rose-900/40 transition duration-300 group-hover:translate-x-0.5 group-hover:text-rose-900/70 dark:text-rose-100/40 dark:group-hover:text-rose-100/70"
+        >
+          →
+        </span>
       </span>
     </a>
   );
