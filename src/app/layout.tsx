@@ -31,8 +31,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Pretendard: 한글·영문 모두 깔끔한 산세리프 웹폰트 (필요한 글자만 내려받는 subset 버전) */}
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
       </head>
-      <body className="min-h-dvh bg-zinc-50 text-zinc-900 antialiased transition-colors dark:bg-zinc-900 dark:text-zinc-100">
+      <body className="min-h-dvh text-rose-950 antialiased dark:text-rose-50">
         {children}
       </body>
     </html>

@@ -36,3 +36,11 @@ export class DatabaseError extends AppError {
     this.name = "DatabaseError";
   }
 }
+
+// 브라우저에서 우리 API를 호출했다가 실패하거나 응답이 예상과 다를 때
+export class ApiResponseError extends AppError {
+  constructor(message: string, status: number, options?: ErrorOptions) {
+    super(message, status, options);
+    this.name = "ApiResponseError";
+  }
+}

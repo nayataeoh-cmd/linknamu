@@ -6,5 +6,5 @@ next-env.d.ts
 .DS_Store
 
 # 환경 변수 (절대 커밋 금지)
-.env
-.env*.local
+.env*
+!.env.local.example
